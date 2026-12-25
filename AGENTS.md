@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Keep AI Interviewer frontend-only until explicitly approved for services; isolate future Supabase and Sarvam integrations from UI and never simulate live AI or media capabilities.

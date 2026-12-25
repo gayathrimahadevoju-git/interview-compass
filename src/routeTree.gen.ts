@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as InterviewRoomRouteImport } from './routes/interview-room'
+import { Route as PerformanceRouteImport } from './routes/performance'
+import { Route as ReportRouteImport } from './routes/report'
+import { Route as ResumeRouteImport } from './routes/resume'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as StartInterviewRouteImport } from './routes/start-interview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InterviewRoomRoute = InterviewRoomRouteImport.update({
+  id: '/interview-room',
+  path: '/interview-room',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerformanceRoute = PerformanceRouteImport.update({
+  id: '/performance',
+  path: '/performance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportRoute = ReportRouteImport.update({
+  id: '/report',
+  path: '/report',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResumeRoute = ResumeRouteImport.update({
+  id: '/resume',
+  path: '/resume',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StartInterviewRoute = StartInterviewRouteImport.update({
+  id: '/start-interview',
+  path: '/start-interview',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/history': typeof HistoryRoute
+  '/interview-room': typeof InterviewRoomRoute
+  '/performance': typeof PerformanceRoute
+  '/report': typeof ReportRoute
+  '/resume': typeof ResumeRoute
+  '/settings': typeof SettingsRoute
+  '/start-interview': typeof StartInterviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/history': typeof HistoryRoute
+  '/interview-room': typeof InterviewRoomRoute
+  '/performance': typeof PerformanceRoute
+  '/report': typeof ReportRoute
+  '/resume': typeof ResumeRoute
+  '/settings': typeof SettingsRoute
+  '/start-interview': typeof StartInterviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/history': typeof HistoryRoute
+  '/interview-room': typeof InterviewRoomRoute
+  '/performance': typeof PerformanceRoute
+  '/report': typeof ReportRoute
+  '/resume': typeof ResumeRoute
+  '/settings': typeof SettingsRoute
+  '/start-interview': typeof StartInterviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/history'
+    | '/interview-room'
+    | '/performance'
+    | '/report'
+    | '/resume'
+    | '/settings'
+    | '/start-interview'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/history'
+    | '/interview-room'
+    | '/performance'
+    | '/report'
+    | '/resume'
+    | '/settings'
+    | '/start-interview'
+  id:
+    | '__root__'
+    | '/'
+    | '/history'
+    | '/interview-room'
+    | '/performance'
+    | '/report'
+    | '/resume'
+    | '/settings'
+    | '/start-interview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HistoryRoute: typeof HistoryRoute
+  InterviewRoomRoute: typeof InterviewRoomRoute
+  PerformanceRoute: typeof PerformanceRoute
+  ReportRoute: typeof ReportRoute
+  ResumeRoute: typeof ResumeRoute
+  SettingsRoute: typeof SettingsRoute
+  StartInterviewRoute: typeof StartInterviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/interview-room': {
+      id: '/interview-room'
+      path: '/interview-room'
+      fullPath: '/interview-room'
+      preLoaderRoute: typeof InterviewRoomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/performance': {
+      id: '/performance'
+      path: '/performance'
+      fullPath: '/performance'
+      preLoaderRoute: typeof PerformanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/report': {
+      id: '/report'
+      path: '/report'
+      fullPath: '/report'
+      preLoaderRoute: typeof ReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resume': {
+      id: '/resume'
+      path: '/resume'
+      fullPath: '/resume'
+      preLoaderRoute: typeof ResumeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/start-interview': {
+      id: '/start-interview'
+      path: '/start-interview'
+      fullPath: '/start-interview'
+      preLoaderRoute: typeof StartInterviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HistoryRoute: HistoryRoute,
+  InterviewRoomRoute: InterviewRoomRoute,
+  PerformanceRoute: PerformanceRoute,
+  ReportRoute: ReportRoute,
+  ResumeRoute: ResumeRoute,
+  SettingsRoute: SettingsRoute,
+  StartInterviewRoute: StartInterviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
