@@ -1,3 +1,4 @@
+
 import { useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
@@ -7,7 +8,6 @@ import {
   ChevronDown,
   ClipboardList,
   FileText,
-  Gauge,
   LayoutDashboard,
   Settings2,
   Sparkles,
@@ -50,7 +50,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [profileOpen, setProfileOpen] = useState(false);
   const currentPage = navigation.find((item) => item.to === pathname);
 
-  if (pathname === "/interview-room") {
+  // Authentication and interview room use their own standalone layouts.
+  if (pathname === "/interview-room" || pathname === "/auth") {
     return <>{children}</>;
   }
 
